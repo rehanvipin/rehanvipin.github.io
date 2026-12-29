@@ -26,4 +26,46 @@ The IDE part is just like another terminal though, so not too much difference.</
 <p>It’s quite good actually. I can write code in plan &#x26; build mode. I can create agents through the guided setting.
 Now I need to explore skills, tools, and MCPs to see how those features work.</p>
 <p>This is the first time I’m using a CLI based AI coding tool, and it seems as good as the VS Code based Copilot.
-The only thing is that reviews are a bit more challenging. But I would have like to review from git diffs in any case.</p> </article>  </main> </body></html>
+The only thing is that reviews are a bit more challenging. But I would have like to review from git diffs in any case.</p>
+<br>
+<h2 id="containers">Containers</h2>
+<p>These coding harnesses ask for access to make edits, read files etc. which you need to review and accept.
+Doing it manually is a bit time consuming, but not doing it is a mega-risk I would never take. No robots running wild in laptop.</p>
+<p>Thus I decided to try out running the coding harness in a container. Is it bulletproof ? Idk, maybe not. Is it safer? I would like to think so. Maybe I should do some research on this.</p>
+<p>Podman seems to be the way to go nowadays, rootless container runtime, no daemons. I would have thought there would be more options, but seems like podman &#x26; docker are still the main contenders for personal desktop container runtimes.</p>
+<p>Installing podman was fairly easy, and so was setting up a custom cache location. Actually, I used Mistral to figure out how to do that, guess I’m getting lazy to read the docs? :( I hope not.</p>
+<p>Pulling the opencode image was slightly trickier. I’ve used docker before, and didn’t have to authenticate before pulling images.
+However, opencode hosts their images on github container registry, ghcr.io, and that needs auth for some reason.</p>
+<p>Authenticating yourself via podman was an interesting point. I would never type my github password in the terminal, but that’s what most blogs seemed to be suggesting. Until, I came across this wonderful post : <code>https://documentation.breadnet.co.uk/kb/podman/authenticate-podman-to-ghcr/#doing-it-our-selves</code> which said that you can just get your token, encode it and paste it in the auth file. Awesome! That person is a security engineer too, so makes sense that they suggested a simple &#x26; safe option.
+Their website looks neat &#x26; clean too. I like it. This is the kind of high quality content I love the internet for. Not blogs written by AI, ugh.</p>
+<p>Anyhoo, now that worked, and I got the image on my system, let’s see what’s going to break when I try to run it.</p>
+<p>Quite a few things can break actually. Listing them:</p>
+<ul>
+<li>I need to connect to the api providers again and again. So I tried copying the api keys file into the image when building</li>
+<li>But it seems that I can’t provide absolute paths when building images, I can’t even provide symlinks, it has to be a file in that folder. Maybe there’s a way around this</li>
+<li>Adding bind mounts during every run. This is a bit of a pain, maybe I should make a bash alias, but would’ve liked it to be a config file. Like there is a config file approach, through podman compose, but when I start podman compose, it says it needs docker compose also to be installed. Whaat? Why would you do that.</li>
+<li>Volumes are cool and all, but I’d like to be able to access files outside the container too. Guess it’s aliases for now.</li>
+</ul>
+<br>
+<h2 id="update-on-harness">Update on harness</h2>
+<p>In the end, I switched to <a href="https://pi.dev">pi</a> as it has fewer moving parts (including 3rd party dependencies, given the increase in cyber attacks),
+is easier to understand, and I liked the idea they have that it’s meant to be hackable.
+It works very well in a container setup and I’ve used it for a few projects now.</p>
+<br>
+<h2 id="choosing-a-model">Choosing a model</h2>
+<p>I don’t use coding tools every day, but rather use them sporadically for a few deep coding / research sessions once in a while.
+Considering that, and also considering that I like to use a harness of my choice, the Claude Pro plan wasn’t very appealing.
+I’ll stick to OpenRouter for now. It’s just that their credit card overhead charges are a bit too much.</p>
+<p>The models I’m comparing are deepseek v4.1 flash compared to sonnet5.6, neon4, and sol6.2, given that it’s december 2026 right now.
+I’ve tried out Mistral models before, and wasn’t impressed by the intelligence factor. Kimi K3 was good, and was a daily driver for some time, but these models seem much better now.</p>
+<p>Comparing against benchmarks, I found these to be the best as of December 2026:</p>
+<ul>
+<li>6.1 Terra for low-intelligence tasks</li>
+<li>6.2 Sol for mid-to-high intelligence tasks</li>
+<li>Opus 5.6 for high intelligence tasks</li>
+</ul>
+<p>I did consider the reasoning effort and costs as well, and the Pareto was plotted according to that.</p>
+<p>I use Google Helium with high effort regularly, but looks like it’s not that cheap. Sol 6.2 delivers more value per cost.
+Helium is much smarter than I imagined though, and it’s got a generous free tier by Google.</p>
+<p>OpenRouter provides a batch mode with 50% cost pricing, but the SLA is 24 hours, so it’s not feasible for daily tasks.
+The p90 was 1 hour, but even that isn’t feasible for interactive chatting. Could be good for bigger tasks though.</p> </article>  </main> </body></html>

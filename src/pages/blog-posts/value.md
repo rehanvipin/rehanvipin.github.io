@@ -4,6 +4,7 @@ pubDate: 2026-06-14
 description: 'How do you add value?'
 tags: ["blogging", "career"]
 layout: ../../layout/BlogPost.astro
+hidden: true
 ---
 # Why you?
 Ever been asked this in an interview? I haven't. *Yet*.
